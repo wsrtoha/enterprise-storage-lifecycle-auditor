@@ -1,0 +1,23 @@
+# Requirements to tests
+
+80 test methods, run with `python3 -B -W always::ResourceWarning -m unittest discover -s tests`. A test compares this list with the test files, so a renamed or missing test fails the suite.
+
+| Requirement | Tests |
+|---|---|
+| Frozen acceptance cases | `test_the_oracle_is_the_frozen_file`, `test_every_case_matches_exit_stdout_and_stderr` |
+| Input size and arguments | `test_65536_bytes_are_accepted_and_65537_are_not`, `test_overflow_is_refused_while_the_sender_keeps_the_stream_open`, `test_no_read_asks_past_byte_65537`, `test_arguments_are_refused_before_standard_input_is_read` |
+| Strict JSON | `test_malformed_documents`, `test_numbers_must_be_plain_integers`, `test_minus_zero_is_the_integer_zero`, `test_non_ascii_text_is_refused_outside_strings_before_decoding`, `test_a_long_number_is_refused_whatever_the_interpreter_digit_limit`, `test_duplicate_keys_at_every_level`, `test_an_escaped_spelling_of_a_value_is_the_same_value`, `test_nesting_is_bounded_at_eight_containers`, `test_input_never_reaches_the_output` |
+| Stream failures and Ctrl-C | `test_a_failed_read_is_an_io_error`, `test_a_write_only_standard_input_is_an_io_error`, `test_a_closed_reader_exits_3_without_a_traceback`, `test_a_full_device_exits_3`, `test_short_writes_continue_and_a_stalled_write_fails`, `test_non_blocking_streams_wait`, `test_interrupt_during_a_read_exits_130_with_no_output` |
+| No side effects | `test_a_run_opens_no_file_starts_nothing_and_leaves_nothing`, `test_the_audit_hook_reports_planted_effects`, `test_the_source_imports_only_five_modules_and_reads_no_clock_or_environment` |
+| Schema | `test_integer_fields_at_and_past_their_limits`, `test_absolute_lower_limits`, `test_time_and_wear_cannot_run_backwards`, `test_as_of_and_version`, `test_wrong_types_in_every_field`, `test_missing_and_extra_fields_at_every_level`, `test_every_width_of_every_level`, `test_ids`, `test_states`, `test_duplicate_ids_alone`, `test_the_largest_batch_fits_and_one_more_array_does_not`, `test_one_bad_drive_rejects_the_whole_batch` |
+| Evidence for one drive | `test_freshness`, `test_heat`, `test_wear`, `test_media_errors`, `test_policy_days_at_the_limit`, `test_a_flat_trend_is_unknown_and_full_wear_is_zero`, `test_policy_days_match_a_stepwise_search`, `test_the_largest_result_is_an_exact_integer`, `test_reason_order`, `test_failed_or_stale_suppresses_the_other_evidence` |
+| Decision and margin | `test_every_pair_of_causes_on_two_drives_in_both_orders`, `test_loss_risk_comes_before_every_other_cause`, `test_margin_at_and_past_the_parity_of_each_level`, `test_a_failed_stale_member_counts_once`, `test_a_reserve_never_changes_a_degraded_decision`, `test_exit_0_needs_every_array_on_monitor` |
+| Reserve and totals | `test_several_reasons_on_one_drive_are_charged_once`, `test_heat_and_a_stale_online_drive_are_not_charged`, `test_random_fleets_match_the_second_implementation_and_their_totals_add_up` |
+| Deterministic output | `test_the_order_of_arrays_members_and_keys_does_not_matter`, `test_concurrent_runs_are_independent`, `test_output_is_one_sorted_compact_ascii_line` |
+| Demonstrations | `test_two_runs_equal_each_other_and_the_committed_files`, `test_the_scenarios_cover_every_decision_and_reason`, `test_a_wrong_answer_fails_and_exits_1`, `test_a_timeout_or_a_process_that_cannot_start_is_a_failed_scenario` |
+| Demonstration output | `test_an_existing_path_is_refused_and_unchanged`, `test_a_directory_that_appears_during_the_run_is_not_touched`, `test_parent_components_and_links_are_refused`, `test_a_file_that_appears_in_the_new_directory_is_kept`, `test_a_partly_written_file_is_removed`, `test_ctrl_c_at_any_system_call_leaves_nothing_behind`, `test_a_failure_or_interrupt_removes_only_owned_files`, `test_cleanup_keeps_a_file_it_did_not_create`, `test_exit_codes_for_usage_bad_scenarios_write_failure_and_interrupt`, `test_a_full_device_exits_2_and_creates_no_directory`, `test_a_missing_standard_output_exits_2` |
+| Documents and workflow | `test_the_readme_diagram_is_the_component_file`, `test_the_quick_start_output_and_the_exit_codes_named_beside_it`, `test_the_version_is_the_same_everywhere`, `test_the_policy_table_matches_the_constants`, `test_relative_links_and_the_requirements_map_resolve`, `test_the_workflow_is_read_only_and_pinned` |
+
+The continuous integration workflow adds the checks that need a clean machine. It runs the suite on Ubuntu with Python 3.11 and 3.13 and on Windows with Python 3.12. Other steps run the privacy and credential scans with planted controls and compare the demonstration output with the committed files.
+
+A pass on one machine is evidence for that machine only. Results are kept with the run that produced them.

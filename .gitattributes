@@ -1,0 +1,2 @@
+# Tests compare exact bytes and digests, so no platform may convert line endings.
+* -text

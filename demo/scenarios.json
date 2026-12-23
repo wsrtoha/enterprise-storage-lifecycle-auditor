@@ -1,0 +1,730 @@
+[
+ {
+  "id": "healthy",
+  "title": "Healthy mirror with slow wear",
+  "input": {
+   "version": 1,
+   "as_of": 400,
+   "arrays": [
+    {
+     "id": "A01",
+     "raid": "R1",
+     "drives": [
+      {
+       "id": "D001",
+       "state": "online",
+       "day": 400,
+       "wear": 30,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      },
+      {
+       "id": "D002",
+       "state": "online",
+       "day": 400,
+       "wear": 20,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      }
+     ]
+    }
+   ]
+  },
+  "expect_exit": 0,
+  "expect": {
+   "arrays": [
+    {
+     "id": "A01",
+     "margin": 1,
+     "decision": "MONITOR",
+     "drives": [
+      {
+       "id": "D001",
+       "life_days": 700,
+       "reasons": []
+      },
+      {
+       "id": "D002",
+       "life_days": null,
+       "reasons": []
+      }
+     ],
+     "reserve_cents": 0
+    }
+   ],
+   "hardware_cents": 0,
+   "labor_cents": 0,
+   "total_cents": 0
+  }
+ },
+ {
+  "id": "worn",
+  "title": "One worn drive and one wearing out soon",
+  "input": {
+   "version": 1,
+   "as_of": 400,
+   "arrays": [
+    {
+     "id": "A01",
+     "raid": "R5",
+     "drives": [
+      {
+       "id": "D001",
+       "state": "online",
+       "day": 400,
+       "wear": 92,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 88
+      },
+      {
+       "id": "D002",
+       "state": "online",
+       "day": 400,
+       "wear": 70,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 50
+      },
+      {
+       "id": "D003",
+       "state": "online",
+       "day": 400,
+       "wear": 30,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      }
+     ]
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "arrays": [
+    {
+     "id": "A01",
+     "margin": 1,
+     "decision": "REPLACEMENT_REVIEW",
+     "drives": [
+      {
+       "id": "D001",
+       "life_days": 200,
+       "reasons": [
+        "WORN"
+       ]
+      },
+      {
+       "id": "D002",
+       "life_days": 150,
+       "reasons": [
+        "SOON"
+       ]
+      },
+      {
+       "id": "D003",
+       "life_days": 700,
+       "reasons": []
+      }
+     ],
+     "reserve_cents": 65000
+    }
+   ],
+   "hardware_cents": 50000,
+   "labor_cents": 15000,
+   "total_cents": 65000
+  }
+ },
+ {
+  "id": "hot",
+  "title": "A hot drive with no wear concern",
+  "input": {
+   "version": 1,
+   "as_of": 400,
+   "arrays": [
+    {
+     "id": "A01",
+     "raid": "R1",
+     "drives": [
+      {
+       "id": "D001",
+       "state": "online",
+       "day": 400,
+       "wear": 30,
+       "temp": 60,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      },
+      {
+       "id": "D002",
+       "state": "online",
+       "day": 400,
+       "wear": 30,
+       "temp": 59,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      }
+     ]
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "arrays": [
+    {
+     "id": "A01",
+     "margin": 1,
+     "decision": "COOLING_REVIEW",
+     "drives": [
+      {
+       "id": "D001",
+       "life_days": 700,
+       "reasons": [
+        "HOT"
+       ]
+      },
+      {
+       "id": "D002",
+       "life_days": 700,
+       "reasons": []
+      }
+     ],
+     "reserve_cents": 0
+    }
+   ],
+   "hardware_cents": 0,
+   "labor_cents": 0,
+   "total_cents": 0
+  }
+ },
+ {
+  "id": "stale",
+  "title": "An old sample hides errors and wear",
+  "input": {
+   "version": 1,
+   "as_of": 400,
+   "arrays": [
+    {
+     "id": "A01",
+     "raid": "R1",
+     "drives": [
+      {
+       "id": "D001",
+       "state": "online",
+       "day": 392,
+       "wear": 99,
+       "temp": 70,
+       "errors": 12,
+       "prior_day": 300,
+       "prior_wear": 20
+      },
+      {
+       "id": "D002",
+       "state": "online",
+       "day": 393,
+       "wear": 30,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 293,
+       "prior_wear": 20
+      }
+     ]
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "arrays": [
+    {
+     "id": "A01",
+     "margin": 1,
+     "decision": "REFRESH",
+     "drives": [
+      {
+       "id": "D001",
+       "life_days": null,
+       "reasons": [
+        "STALE"
+       ]
+      },
+      {
+       "id": "D002",
+       "life_days": 700,
+       "reasons": []
+      }
+     ],
+     "reserve_cents": 0
+    }
+   ],
+   "hardware_cents": 0,
+   "labor_cents": 0,
+   "total_cents": 0
+  }
+ },
+ {
+  "id": "degraded",
+  "title": "A failed member next to a worn one",
+  "input": {
+   "version": 1,
+   "as_of": 400,
+   "arrays": [
+    {
+     "id": "A01",
+     "raid": "R5",
+     "drives": [
+      {
+       "id": "D001",
+       "state": "failed",
+       "day": 400,
+       "wear": 30,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      },
+      {
+       "id": "D002",
+       "state": "online",
+       "day": 400,
+       "wear": 95,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 85
+      },
+      {
+       "id": "D003",
+       "state": "online",
+       "day": 400,
+       "wear": 30,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      }
+     ]
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "arrays": [
+    {
+     "id": "A01",
+     "margin": 0,
+     "decision": "DEGRADED",
+     "drives": [
+      {
+       "id": "D001",
+       "life_days": null,
+       "reasons": [
+        "FAILED"
+       ]
+      },
+      {
+       "id": "D002",
+       "life_days": 50,
+       "reasons": [
+        "WORN",
+        "SOON"
+       ]
+      },
+      {
+       "id": "D003",
+       "life_days": 700,
+       "reasons": []
+      }
+     ],
+     "reserve_cents": 65000
+    }
+   ],
+   "hardware_cents": 50000,
+   "labor_cents": 15000,
+   "total_cents": 65000
+  }
+ },
+ {
+  "id": "loss-risk",
+  "title": "More failures than parity covers",
+  "input": {
+   "version": 1,
+   "as_of": 400,
+   "arrays": [
+    {
+     "id": "A01",
+     "raid": "R5",
+     "drives": [
+      {
+       "id": "D001",
+       "state": "failed",
+       "day": 400,
+       "wear": 30,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      },
+      {
+       "id": "D002",
+       "state": "failed",
+       "day": 390,
+       "wear": 30,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      },
+      {
+       "id": "D003",
+       "state": "online",
+       "day": 400,
+       "wear": 30,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      }
+     ]
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "arrays": [
+    {
+     "id": "A01",
+     "margin": -1,
+     "decision": "LOSS_RISK",
+     "drives": [
+      {
+       "id": "D001",
+       "life_days": null,
+       "reasons": [
+        "FAILED"
+       ]
+      },
+      {
+       "id": "D002",
+       "life_days": null,
+       "reasons": [
+        "FAILED",
+        "STALE"
+       ]
+      },
+      {
+       "id": "D003",
+       "life_days": 700,
+       "reasons": []
+      }
+     ],
+     "reserve_cents": 65000
+    }
+   ],
+   "hardware_cents": 50000,
+   "labor_cents": 15000,
+   "total_cents": 65000
+  }
+ },
+ {
+  "id": "mixed",
+  "title": "Four arrays with different evidence",
+  "input": {
+   "version": 1,
+   "as_of": 400,
+   "arrays": [
+    {
+     "id": "A03",
+     "raid": "R1",
+     "drives": [
+      {
+       "id": "D010",
+       "state": "online",
+       "day": 400,
+       "wear": 30,
+       "temp": 38,
+       "errors": 3,
+       "prior_day": 300,
+       "prior_wear": 20
+      },
+      {
+       "id": "D009",
+       "state": "online",
+       "day": 400,
+       "wear": 30,
+       "temp": 65,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      }
+     ]
+    },
+    {
+     "id": "A01",
+     "raid": "R6",
+     "drives": [
+      {
+       "id": "D004",
+       "state": "failed",
+       "day": 400,
+       "wear": 30,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      },
+      {
+       "id": "D003",
+       "state": "online",
+       "day": 400,
+       "wear": 30,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      },
+      {
+       "id": "D002",
+       "state": "online",
+       "day": 400,
+       "wear": 96,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 92
+      },
+      {
+       "id": "D001",
+       "state": "online",
+       "day": 400,
+       "wear": 30,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      }
+     ]
+    },
+    {
+     "id": "A02",
+     "raid": "R5",
+     "drives": [
+      {
+       "id": "D008",
+       "state": "online",
+       "day": 380,
+       "wear": 30,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      },
+      {
+       "id": "D007",
+       "state": "online",
+       "day": 400,
+       "wear": 90,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 65
+      },
+      {
+       "id": "D006",
+       "state": "online",
+       "day": 400,
+       "wear": 30,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      }
+     ]
+    },
+    {
+     "id": "A04",
+     "raid": "R1",
+     "drives": [
+      {
+       "id": "D011",
+       "state": "online",
+       "day": 400,
+       "wear": 30,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      },
+      {
+       "id": "D012",
+       "state": "online",
+       "day": 400,
+       "wear": 20,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      }
+     ]
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "arrays": [
+    {
+     "id": "A01",
+     "margin": 1,
+     "decision": "DEGRADED",
+     "drives": [
+      {
+       "id": "D001",
+       "life_days": 700,
+       "reasons": []
+      },
+      {
+       "id": "D002",
+       "life_days": 100,
+       "reasons": [
+        "WORN",
+        "SOON"
+       ]
+      },
+      {
+       "id": "D003",
+       "life_days": 700,
+       "reasons": []
+      },
+      {
+       "id": "D004",
+       "life_days": null,
+       "reasons": [
+        "FAILED"
+       ]
+      }
+     ],
+     "reserve_cents": 65000
+    },
+    {
+     "id": "A02",
+     "margin": 1,
+     "decision": "REFRESH",
+     "drives": [
+      {
+       "id": "D006",
+       "life_days": 700,
+       "reasons": []
+      },
+      {
+       "id": "D007",
+       "life_days": 40,
+       "reasons": [
+        "WORN",
+        "SOON"
+       ]
+      },
+      {
+       "id": "D008",
+       "life_days": null,
+       "reasons": [
+        "STALE"
+       ]
+      }
+     ],
+     "reserve_cents": 32500
+    },
+    {
+     "id": "A03",
+     "margin": 1,
+     "decision": "REPLACEMENT_REVIEW",
+     "drives": [
+      {
+       "id": "D009",
+       "life_days": 700,
+       "reasons": [
+        "HOT"
+       ]
+      },
+      {
+       "id": "D010",
+       "life_days": 700,
+       "reasons": [
+        "MEDIA"
+       ]
+      }
+     ],
+     "reserve_cents": 32500
+    },
+    {
+     "id": "A04",
+     "margin": 1,
+     "decision": "MONITOR",
+     "drives": [
+      {
+       "id": "D011",
+       "life_days": 700,
+       "reasons": []
+      },
+      {
+       "id": "D012",
+       "life_days": null,
+       "reasons": []
+      }
+     ],
+     "reserve_cents": 0
+    }
+   ],
+   "hardware_cents": 100000,
+   "labor_cents": 30000,
+   "total_cents": 130000
+  }
+ },
+ {
+  "id": "rejected",
+  "title": "One impossible reading rejects the whole batch",
+  "input": {
+   "version": 1,
+   "as_of": 400,
+   "arrays": [
+    {
+     "id": "A01",
+     "raid": "R1",
+     "drives": [
+      {
+       "id": "D001",
+       "state": "failed",
+       "day": 400,
+       "wear": 30,
+       "temp": 38,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      },
+      {
+       "id": "D002",
+       "state": "online",
+       "day": 400,
+       "wear": 30,
+       "temp": 111,
+       "errors": 0,
+       "prior_day": 300,
+       "prior_wear": 20
+      }
+     ]
+    }
+   ]
+  },
+  "expect_exit": 2,
+  "expect": {
+   "error": "INVALID"
+  }
+ }
+]

@@ -1,0 +1,6 @@
+{"version": 1, "as_of": 400, "arrays": [
+  {"id": "A01", "raid": "R1", "drives": [
+    {"id": "D001", "state": "online", "day": 400, "wear": 30, "temp": 38, "errors": 0, "prior_day": 300, "prior_wear": 20},
+    {"id": "D002", "state": "online", "day": 400, "wear": 20, "temp": 38, "errors": 0, "prior_day": 300, "prior_wear": 20}
+  ]}
+]}

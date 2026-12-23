@@ -1,0 +1,21 @@
+{"version": 1, "as_of": 400, "arrays": [
+  {"id": "A03", "raid": "R1", "drives": [
+    {"id": "D010", "state": "online", "day": 400, "wear": 30, "temp": 38, "errors": 3, "prior_day": 300, "prior_wear": 20},
+    {"id": "D009", "state": "online", "day": 400, "wear": 30, "temp": 65, "errors": 0, "prior_day": 300, "prior_wear": 20}
+  ]},
+  {"id": "A01", "raid": "R6", "drives": [
+    {"id": "D004", "state": "failed", "day": 400, "wear": 30, "temp": 38, "errors": 0, "prior_day": 300, "prior_wear": 20},
+    {"id": "D003", "state": "online", "day": 400, "wear": 30, "temp": 38, "errors": 0, "prior_day": 300, "prior_wear": 20},
+    {"id": "D002", "state": "online", "day": 400, "wear": 96, "temp": 38, "errors": 0, "prior_day": 300, "prior_wear": 92},
+    {"id": "D001", "state": "online", "day": 400, "wear": 30, "temp": 38, "errors": 0, "prior_day": 300, "prior_wear": 20}
+  ]},
+  {"id": "A02", "raid": "R5", "drives": [
+    {"id": "D008", "state": "online", "day": 380, "wear": 30, "temp": 38, "errors": 0, "prior_day": 300, "prior_wear": 20},
+    {"id": "D007", "state": "online", "day": 400, "wear": 90, "temp": 38, "errors": 0, "prior_day": 300, "prior_wear": 65},
+    {"id": "D006", "state": "online", "day": 400, "wear": 30, "temp": 38, "errors": 0, "prior_day": 300, "prior_wear": 20}
+  ]},
+  {"id": "A04", "raid": "R1", "drives": [
+    {"id": "D011", "state": "online", "day": 400, "wear": 30, "temp": 38, "errors": 0, "prior_day": 300, "prior_wear": 20},
+    {"id": "D012", "state": "online", "day": 400, "wear": 20, "temp": 38, "errors": 0, "prior_day": 300, "prior_wear": 20}
+  ]}
+]}

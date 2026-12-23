@@ -1,0 +1,344 @@
+[
+  {
+    "check": "PASS",
+    "exit": 0,
+    "id": "healthy",
+    "output": {
+      "arrays": [
+        {
+          "decision": "MONITOR",
+          "drives": [
+            {
+              "id": "D001",
+              "life_days": 700,
+              "reasons": []
+            },
+            {
+              "id": "D002",
+              "life_days": null,
+              "reasons": []
+            }
+          ],
+          "id": "A01",
+          "margin": 1,
+          "reserve_cents": 0
+        }
+      ],
+      "hardware_cents": 0,
+      "labor_cents": 0,
+      "total_cents": 0
+    },
+    "title": "Healthy mirror with slow wear"
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "worn",
+    "output": {
+      "arrays": [
+        {
+          "decision": "REPLACEMENT_REVIEW",
+          "drives": [
+            {
+              "id": "D001",
+              "life_days": 200,
+              "reasons": [
+                "WORN"
+              ]
+            },
+            {
+              "id": "D002",
+              "life_days": 150,
+              "reasons": [
+                "SOON"
+              ]
+            },
+            {
+              "id": "D003",
+              "life_days": 700,
+              "reasons": []
+            }
+          ],
+          "id": "A01",
+          "margin": 1,
+          "reserve_cents": 65000
+        }
+      ],
+      "hardware_cents": 50000,
+      "labor_cents": 15000,
+      "total_cents": 65000
+    },
+    "title": "One worn drive and one wearing out soon"
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "hot",
+    "output": {
+      "arrays": [
+        {
+          "decision": "COOLING_REVIEW",
+          "drives": [
+            {
+              "id": "D001",
+              "life_days": 700,
+              "reasons": [
+                "HOT"
+              ]
+            },
+            {
+              "id": "D002",
+              "life_days": 700,
+              "reasons": []
+            }
+          ],
+          "id": "A01",
+          "margin": 1,
+          "reserve_cents": 0
+        }
+      ],
+      "hardware_cents": 0,
+      "labor_cents": 0,
+      "total_cents": 0
+    },
+    "title": "A hot drive with no wear concern"
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "stale",
+    "output": {
+      "arrays": [
+        {
+          "decision": "REFRESH",
+          "drives": [
+            {
+              "id": "D001",
+              "life_days": null,
+              "reasons": [
+                "STALE"
+              ]
+            },
+            {
+              "id": "D002",
+              "life_days": 700,
+              "reasons": []
+            }
+          ],
+          "id": "A01",
+          "margin": 1,
+          "reserve_cents": 0
+        }
+      ],
+      "hardware_cents": 0,
+      "labor_cents": 0,
+      "total_cents": 0
+    },
+    "title": "An old sample hides errors and wear"
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "degraded",
+    "output": {
+      "arrays": [
+        {
+          "decision": "DEGRADED",
+          "drives": [
+            {
+              "id": "D001",
+              "life_days": null,
+              "reasons": [
+                "FAILED"
+              ]
+            },
+            {
+              "id": "D002",
+              "life_days": 50,
+              "reasons": [
+                "WORN",
+                "SOON"
+              ]
+            },
+            {
+              "id": "D003",
+              "life_days": 700,
+              "reasons": []
+            }
+          ],
+          "id": "A01",
+          "margin": 0,
+          "reserve_cents": 65000
+        }
+      ],
+      "hardware_cents": 50000,
+      "labor_cents": 15000,
+      "total_cents": 65000
+    },
+    "title": "A failed member next to a worn one"
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "loss-risk",
+    "output": {
+      "arrays": [
+        {
+          "decision": "LOSS_RISK",
+          "drives": [
+            {
+              "id": "D001",
+              "life_days": null,
+              "reasons": [
+                "FAILED"
+              ]
+            },
+            {
+              "id": "D002",
+              "life_days": null,
+              "reasons": [
+                "FAILED",
+                "STALE"
+              ]
+            },
+            {
+              "id": "D003",
+              "life_days": 700,
+              "reasons": []
+            }
+          ],
+          "id": "A01",
+          "margin": -1,
+          "reserve_cents": 65000
+        }
+      ],
+      "hardware_cents": 50000,
+      "labor_cents": 15000,
+      "total_cents": 65000
+    },
+    "title": "More failures than parity covers"
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "mixed",
+    "output": {
+      "arrays": [
+        {
+          "decision": "DEGRADED",
+          "drives": [
+            {
+              "id": "D001",
+              "life_days": 700,
+              "reasons": []
+            },
+            {
+              "id": "D002",
+              "life_days": 100,
+              "reasons": [
+                "WORN",
+                "SOON"
+              ]
+            },
+            {
+              "id": "D003",
+              "life_days": 700,
+              "reasons": []
+            },
+            {
+              "id": "D004",
+              "life_days": null,
+              "reasons": [
+                "FAILED"
+              ]
+            }
+          ],
+          "id": "A01",
+          "margin": 1,
+          "reserve_cents": 65000
+        },
+        {
+          "decision": "REFRESH",
+          "drives": [
+            {
+              "id": "D006",
+              "life_days": 700,
+              "reasons": []
+            },
+            {
+              "id": "D007",
+              "life_days": 40,
+              "reasons": [
+                "WORN",
+                "SOON"
+              ]
+            },
+            {
+              "id": "D008",
+              "life_days": null,
+              "reasons": [
+                "STALE"
+              ]
+            }
+          ],
+          "id": "A02",
+          "margin": 1,
+          "reserve_cents": 32500
+        },
+        {
+          "decision": "REPLACEMENT_REVIEW",
+          "drives": [
+            {
+              "id": "D009",
+              "life_days": 700,
+              "reasons": [
+                "HOT"
+              ]
+            },
+            {
+              "id": "D010",
+              "life_days": 700,
+              "reasons": [
+                "MEDIA"
+              ]
+            }
+          ],
+          "id": "A03",
+          "margin": 1,
+          "reserve_cents": 32500
+        },
+        {
+          "decision": "MONITOR",
+          "drives": [
+            {
+              "id": "D011",
+              "life_days": 700,
+              "reasons": []
+            },
+            {
+              "id": "D012",
+              "life_days": null,
+              "reasons": []
+            }
+          ],
+          "id": "A04",
+          "margin": 1,
+          "reserve_cents": 0
+        }
+      ],
+      "hardware_cents": 100000,
+      "labor_cents": 30000,
+      "total_cents": 130000
+    },
+    "title": "Four arrays with different evidence"
+  },
+  {
+    "check": "PASS",
+    "exit": 2,
+    "id": "rejected",
+    "output": {
+      "error": "INVALID"
+    },
+    "title": "One impossible reading rejects the whole batch"
+  }
+]

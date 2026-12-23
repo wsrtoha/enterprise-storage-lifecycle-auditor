@@ -1,0 +1,12 @@
+flowchart LR
+    stdin["one JSON batch, at most 65536 bytes"] --> read["audit.py: read to end of file or the first byte over the limit"]
+    args["any argument"] --> usage["USAGE, exit 2, input not read"]
+    read --> parse["parse: strict JSON, plain integers, 8 levels"]
+    parse --> validate["validate: exact fields, ranges and unique ids"]
+    parse -->|refused| invalid["INVALID, exit 2, whole batch"]
+    validate -->|refused| invalid
+    validate --> drives["assess each drive: ordered reasons and policy days"]
+    drives --> arrays["decide each array: margin first, then evidence, wear and heat"]
+    arrays --> reserve["reserve one replacement per drive with FAILED, MEDIA, WORN or SOON"]
+    reserve --> out["one sorted JSON line, exit 0 or 1"]
+    read -.->|stream failure| io["IO_ERROR, exit 3"]
